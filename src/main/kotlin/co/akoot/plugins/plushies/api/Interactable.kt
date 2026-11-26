@@ -4,17 +4,23 @@ import co.akoot.plugins.bluefox.extensions.getPDC
 import co.akoot.plugins.bluefox.extensions.hasPDC
 import co.akoot.plugins.bluefox.extensions.isSurventure
 import co.akoot.plugins.bluefox.extensions.setPDC
+import co.akoot.plugins.bluefox.util.runLater
 import co.akoot.plugins.plushies.Plushies.Companion.key
 import co.akoot.plugins.plushies.api.Interactables.hasInteractable
 import co.akoot.plugins.plushies.util.createHitbox
 import co.akoot.plugins.plushies.util.spawnItemDisplay
 import io.papermc.paper.datacomponent.DataComponentTypes
+import io.papermc.paper.datacomponent.item.ResolvableProfile
+import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
+import org.bukkit.Bukkit
+import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.Tag
 import org.bukkit.block.Block
 import org.bukkit.block.BlockFace
+import org.bukkit.block.Skull
 import org.bukkit.entity.Entity
 import org.bukkit.entity.ItemDisplay
 import org.bukkit.entity.Player
@@ -54,6 +60,35 @@ enum class Placement(val faces: Set<BlockFace>) {
     ALL(FLOOR.faces + CEILING.faces + WALLS.faces)
 }
 
+enum class Collision {
+    NONE, HALF, FULL, POLE;
+
+    fun place(location: Location) {
+        when (this) {
+            NONE -> {}
+            HALF -> location.halfBlock()
+            FULL -> location.block.type = Material.BARRIER
+            POLE -> location.block.type = Material.IRON_CHAIN
+        }
+    }
+}
+
+private fun Location.halfBlock() {
+    val state = Bukkit.createBlockData(Material.PLAYER_HEAD)
+        .createBlockState()
+        .copy(this) as Skull
+
+    state.profile = ResolvableProfile.resolvableProfile()
+        .skinPatch(
+            ResolvableProfile.SkinPatch.skinPatch()
+                .body(Key.key("block/beetroots_stage0"))
+                .build()
+        )
+        .build()
+
+    state.update(true, false)
+}
+
 class InteractableItemMenu() : ChestMenu() {
     override val title = Component.text("Interactables")
     override val items = Interactables.items().toList()
@@ -74,8 +109,14 @@ object Interactables {
     fun find(entity: Entity): Interactable? =
         values.values.firstOrNull { entity.hasPDC(it.key) }
 
+    fun Block.getInteractable(): Entity? =
+        world.getNearbyEntities(BoundingBox.of(this)).firstOrNull { find(it) != null }
+
+    fun Block.getInteractable(key: NamespacedKey): Entity? =
+        world.getNearbyEntities(BoundingBox.of(this)).firstOrNull { it.hasPDC(key) }
+
     fun Block.hasInteractable(): Boolean =
-        world.getNearbyEntities(BoundingBox.of(this)) { find(it) != null }.isNotEmpty()
+        getInteractable() != null
 
     fun items(): Collection<ItemStack> = items.values
 }
@@ -91,6 +132,9 @@ interface Interactable {
 
     val placeable: Placement
         get() = Placement.ALL
+
+    val collision: Collision
+        get() = Collision.NONE
 
     val cancelPlacement: Boolean
         get() = false
@@ -164,6 +208,7 @@ interface Interactable {
             )
         }
 
+        runLater { collision.place(hitbox.location) }
         event.player.swingMainHand()
         if (event.player.isSurventure) item.amount--
         return hitbox
