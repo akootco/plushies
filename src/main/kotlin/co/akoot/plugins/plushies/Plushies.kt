@@ -11,6 +11,7 @@ import co.akoot.plugins.plushies.coolstuff.BiomeCompass
 import co.akoot.plugins.plushies.coolstuff.ConfigFurniture
 import co.akoot.plugins.plushies.coolstuff.Cushion
 import co.akoot.plugins.plushies.coolstuff.EverlastRocket
+import co.akoot.plugins.plushies.coolstuff.Radio
 import co.akoot.plugins.plushies.coolstuff.RubbishBin
 import co.akoot.plugins.plushies.geyser.GeyserRegistrar
 import co.akoot.plugins.plushies.geyser.GeyserUtil.downloadBedrockPack
@@ -67,6 +68,7 @@ class Plushies : FoxPlugin("plushies") {
         Interactables.register(BiomeCompass)
         Interactables.register(RubbishBin)
         Interactables.register(ATM)
+        Interactables.register(Radio)
         ConfigFurniture.loadFurniture()
 
         tradeSource.add(merchantConfig)
