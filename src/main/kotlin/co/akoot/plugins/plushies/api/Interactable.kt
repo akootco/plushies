@@ -109,6 +109,9 @@ object Interactables {
     fun find(entity: Entity): Interactable? =
         values.values.firstOrNull { entity.hasPDC(it.key) }
 
+    fun Entity.isInteractable(): Boolean =
+        find(this) != null
+
     fun Block.getInteractable(): Entity? =
         world.getNearbyEntities(BoundingBox.of(this)).firstOrNull { find(it) != null }
 

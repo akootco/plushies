@@ -2,6 +2,7 @@ package co.akoot.plugins.plushies.listeners
 
 import co.akoot.plugins.plushies.api.Interactables
 import co.akoot.plugins.plushies.api.Interactables.hasInteractable
+import co.akoot.plugins.plushies.api.Interactables.isInteractable
 import co.akoot.plugins.plushies.api.Placement
 import org.bukkit.event.Event
 import org.bukkit.event.EventHandler
@@ -12,10 +13,18 @@ import org.bukkit.event.block.BlockPlaceEvent
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 import org.bukkit.event.player.PlayerInteractAtEntityEvent
 import org.bukkit.event.player.PlayerInteractEvent
+import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.util.BoundingBox
 
 class InteractionListener : Listener {
+
+    @EventHandler
+    fun PlayerQuitEvent.onLeave() {
+        player.vehicle?.let {
+            if (it.isInteractable()) player.leaveVehicle()
+        }
+    }
 
     @EventHandler
     fun PlayerInteractEvent.interact() {
