@@ -66,6 +66,26 @@ open class ConfigFurniture(val id: String) : Interactable {
     private val isSeat = config.getBoolean("$path.seat") ?: false
     private val isConnected = config.getBoolean("$path.connected") ?: false
 
+    override fun variants(): List<String> {
+        val variants = config.getStringList("$id.variants")
+
+        val types = mutableListOf<String>()
+
+        if ("wood" in variants) {
+            types += Tag.PLANKS.values.map {
+                it.name.removeSuffix("_PLANKS").lowercase()
+            }
+        }
+
+        if ("stone" in variants) {
+            types += Tag.BASE_STONE_OVERWORLD.values.map {
+                it.name.lowercase()
+            }
+        }
+
+        return types
+    }
+
     private fun storageOf(entity: Entity): FurnitureStorage =
         entity.getMeta<FurnitureStorage>("furniture.storage")
             ?: FurnitureStorage(entity, path, title, rows, inventoryType).also {
@@ -121,24 +141,7 @@ open class ConfigFurniture(val id: String) : Interactable {
 
         fun loadFurniture() {
             for (id in config.getKeys()) {
-                val variants = config.getStringList("$id.variants")
-
-                val types = mutableListOf<String>()
-                if ("wood" in variants) types += Tag.PLANKS.values.map { it.name.removeSuffix("_PLANKS").lowercase() }
-                if ("stone" in variants) types += Tag.BASE_STONE_OVERWORLD.values.map { it.name.lowercase() }
-
-                val furniture = ConfigFurniture(id)
-                val item = furniture.item() ?: continue
-                Interactables.register(furniture)
-
-                for (variant in types) {
-                    val name = key("${variant}_$id")
-                    Interactables.items[name] = item.clone().apply {
-                        setData(DataComponentTypes.ITEM_MODEL, name)
-                    }
-                }
-                //delete base
-                if (types.isNotEmpty()) Interactables.items.remove(furniture.key)
+                Interactables.register(ConfigFurniture(id))
             }
         }
     }

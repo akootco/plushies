@@ -100,7 +100,24 @@ object Interactables {
 
     fun register(interactable: Interactable) {
         values[interactable.key] = interactable
-        interactable.item()?.let { items[interactable.key] = it }
+        val item = interactable.item() ?: return
+        val variants = interactable.variants()
+
+        if (variants.isEmpty()) {
+            items[interactable.key] = item
+            return
+        }
+
+        for (variant in variants) {
+            val variantKey = key("${variant}_${interactable.key.key}")
+
+            items[variantKey] = item.clone().apply {
+                setData(
+                    DataComponentTypes.ITEM_MODEL,
+                    variantKey
+                )
+            }
+        }
     }
 
     fun find(item: ItemStack): Interactable? =
@@ -129,6 +146,8 @@ interface Interactable {
     val key: NamespacedKey
 
     fun item(): ItemStack? = null
+
+    fun variants(): List<String> = emptyList()
 
     val setOwner: Boolean
         get() = false
@@ -173,6 +192,8 @@ interface Interactable {
 
     fun placeEntity(event: PlayerInteractEvent): Entity? {
         if (event.hand != EquipmentSlot.HAND) return null
+        if (event.blockFace !in placeable.faces) return null
+
         val support = event.clickedBlock?.getRelative(event.blockFace) ?: return null
         val item = event.item ?: return null
 
