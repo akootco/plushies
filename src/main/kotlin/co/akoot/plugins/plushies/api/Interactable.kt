@@ -5,8 +5,10 @@ import co.akoot.plugins.bluefox.extensions.hasPDC
 import co.akoot.plugins.bluefox.extensions.isSurventure
 import co.akoot.plugins.bluefox.extensions.setPDC
 import co.akoot.plugins.bluefox.util.runLater
+import co.akoot.plugins.bluefox.util.text
 import co.akoot.plugins.plushies.Plushies.Companion.key
 import co.akoot.plugins.plushies.api.Interactables.hasInteractable
+import co.akoot.plugins.plushies.util.builders.ItemBuilder
 import co.akoot.plugins.plushies.util.createHitbox
 import co.akoot.plugins.plushies.util.spawnItemDisplay
 import io.papermc.paper.datacomponent.DataComponentTypes
@@ -144,6 +146,22 @@ object Interactables {
 interface Interactable {
 
     val key: NamespacedKey
+
+    fun createItem(
+        name: String,
+        maxStack: Int = 16,
+        material: Material = Material.POISONOUS_POTATO,
+        configure: ItemBuilder.() -> Unit = {}
+    ): ItemStack =
+        ItemBuilder.builder(material)
+            .itemName(name.text)
+            .stackSize(maxStack)
+            .itemModel(key.toString())
+            .unsetData(DataComponentTypes.CONSUMABLE)
+            .unsetData(DataComponentTypes.FOOD)
+            .pdc(key)
+            .apply(configure)
+            .build()
 
     fun item(): ItemStack? = null
 
