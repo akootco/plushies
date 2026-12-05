@@ -15,6 +15,7 @@ import org.bukkit.entity.Interaction
 import org.bukkit.entity.ItemDisplay
 import org.bukkit.entity.TextDisplay
 import org.bukkit.inventory.ItemStack
+import org.bukkit.util.BoundingBox
 import org.bukkit.util.Transformation
 import org.joml.AxisAngle4f
 import org.joml.Vector3f
@@ -32,8 +33,10 @@ fun spawnTextDisplay(
     text: Component,
     configure: TextDisplay.() -> Unit = {}
 ): TextDisplay {
+    val existing = location.world.getNearbyEntities(BoundingBox.of(location.block)).filterIsInstance<TextDisplay>()
+        .firstOrNull()
 
-    return (location.world.spawnEntity(
+    return (existing ?: location.world.spawnEntity(
         location,
         EntityType.TEXT_DISPLAY
     ) as TextDisplay).apply {
@@ -57,7 +60,10 @@ fun spawnItemDisplay(
     item: ItemStack,
     configure: ItemDisplay.() -> Unit = {}
 ): ItemDisplay {
-    return (location.world.spawnEntity(location, EntityType.ITEM_DISPLAY) as ItemDisplay).apply {
+    val existing = location.world.getNearbyEntities(location.block.boundingBox).filterIsInstance<ItemDisplay>()
+        .firstOrNull()
+
+    return (existing ?: location.world.spawnEntity(location, EntityType.ITEM_DISPLAY) as ItemDisplay).apply {
         setItemStack(item.asOne())
         itemDisplayTransform = ItemDisplay.ItemDisplayTransform.HEAD
         shadowRadius = 0f

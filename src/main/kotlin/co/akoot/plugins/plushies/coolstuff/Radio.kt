@@ -39,14 +39,7 @@ object Radio : Interactable {
     override val placeable = Placement.FLOOR
     override val collision = Collision.HALF
 
-    override fun item() = ItemBuilder.builder(Material.POISONOUS_POTATO)
-        .itemName("Radio".text)
-        .stackSize(1)
-        .itemModel(key.toString())
-        .unsetData(DataComponentTypes.CONSUMABLE)
-        .unsetData(DataComponentTypes.FOOD)
-        .pdc(key)
-        .build()
+    override fun item() = createItem("Radio", 1)
 
     override val breakSound = Sound("block.wood.break")
     override val placeSound = Sound("block.wood.place")

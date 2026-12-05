@@ -36,14 +36,7 @@ object ATM : Interactable {
     override val setOwner = true
     override val placeable = Placement.FLOOR
 
-    override fun item() = ItemBuilder.builder(Material.POISONOUS_POTATO)
-        .itemName("ATM".text)
-        .stackSize(16)
-        .itemModel(key.toString())
-        .unsetData(DataComponentTypes.CONSUMABLE)
-        .unsetData(DataComponentTypes.FOOD)
-        .pdc(key)
-        .build()
+    override fun item() = createItem("ATM", 1)
 
     override val breakSound = Sound("block.iron.break")
     override val placeSound = Sound("block.iron.place")

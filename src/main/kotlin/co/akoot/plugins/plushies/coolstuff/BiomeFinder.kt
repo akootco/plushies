@@ -25,12 +25,7 @@ object BiomeCompass : Interactable {
     override val key = key("biomefinder")
     override val placeable = Placement.NONE
 
-    override fun item() = ItemBuilder.builder(Material.COMPASS)
-        .itemName("Nature's Compass".text)
-        .pdc(key)
-        .stackSize(1)
-        .itemModel(key.toString())
-        .build()
+    override fun item() = createItem("Nature's Compass", 1, Material.COMPASS)
 
     override fun interact(player: Player) {
         openBiomeFinder(player)

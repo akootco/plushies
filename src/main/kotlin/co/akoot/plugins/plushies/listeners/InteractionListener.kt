@@ -4,6 +4,7 @@ import co.akoot.plugins.plushies.api.Interactables
 import co.akoot.plugins.plushies.api.Interactables.hasInteractable
 import co.akoot.plugins.plushies.api.Interactables.isInteractable
 import co.akoot.plugins.plushies.api.Placement
+import org.bukkit.entity.LivingEntity
 import org.bukkit.event.Event
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -11,6 +12,7 @@ import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.event.block.BlockPistonExtendEvent
 import org.bukkit.event.block.BlockPlaceEvent
 import org.bukkit.event.entity.EntityDamageByEntityEvent
+import org.bukkit.event.entity.EntityMountEvent
 import org.bukkit.event.player.PlayerInteractAtEntityEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.event.player.PlayerQuitEvent
@@ -18,6 +20,9 @@ import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.util.BoundingBox
 
 class InteractionListener : Listener {
+
+    @EventHandler
+    fun EntityMountEvent.onKidnap() { isCancelled = entity.isInteractable() && mount is LivingEntity }
 
     @EventHandler
     fun PlayerQuitEvent.onLeave() {
@@ -28,6 +33,7 @@ class InteractionListener : Listener {
 
     @EventHandler
     fun PlayerInteractEvent.interact() {
+        if (isCancelled) return
         if (hand != EquipmentSlot.HAND) return
 
         val entity = clickedBlock?.let { block ->
@@ -75,18 +81,19 @@ class InteractionListener : Listener {
 
     @EventHandler
     fun BlockPlaceEvent.blockPlace() {
+        if (isCancelled)return
         isCancelled = blockPlaced.hasInteractable()
     }
 
     @EventHandler
     fun BlockBreakEvent.blockBreak() {
+        if (isCancelled)return
         isCancelled = block.hasInteractable()
     }
 
     @EventHandler
     fun EntityDamageByEntityEvent.remove() {
         if (isCancelled) return
-        if (entity.passengers.isNotEmpty()) return
 
         val interactable = Interactables.find(entity) ?: return
         if (!interactable.removable) return

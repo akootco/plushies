@@ -28,14 +28,7 @@ object RubbishBin : Interactable {
     override fun height() = 1f
     override val placeSound = Sound("block.decorated_pot.place")
     override val breakSound = Sound("block.decorated_pot.break")
-    override fun item() = ItemBuilder.builder(Material.POISONOUS_POTATO)
-        .itemName("Rubbish Bin".text)
-        .stackSize(1)
-        .itemModel(key.toString())
-        .unsetData(DataComponentTypes.CONSUMABLE)
-        .unsetData(DataComponentTypes.FOOD)
-        .pdc(key)
-        .build()
+    override fun item() = createItem("Rubbish Bin", 1)
 
     override fun interact(entity: Entity, player: Player) {
         player.openMenu(RubbishBinGUI.get(entity))
