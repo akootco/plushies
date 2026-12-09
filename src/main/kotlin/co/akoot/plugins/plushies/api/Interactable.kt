@@ -256,7 +256,9 @@ interface Interactable {
         return hitbox
     }
 
-    fun remove(entity: Entity, damager: Entity? = null): Boolean {
+    fun remove(entity: Entity, damager: Entity? = null): Boolean = remove(entity, damager, true)
+
+    fun remove(entity: Entity, damager: Entity? = null, removeBlock: Boolean): Boolean {
         if (setOwner && (damager !is Player || (!damager.isOp && !damager.owns(entity)))) return false
 
         val display = entity.vehicle
@@ -276,10 +278,12 @@ interface Interactable {
             )
         }
 
-        entity.location.block.apply {
-            type = Material.AIR
-            if (height() > 1f) {
-                getRelative(BlockFace.UP).type = Material.AIR
+        if (removeBlock) {
+            entity.location.block.apply {
+                type = Material.AIR
+                if (height() > 1f) {
+                    getRelative(BlockFace.UP).type = Material.AIR
+                }
             }
         }
 

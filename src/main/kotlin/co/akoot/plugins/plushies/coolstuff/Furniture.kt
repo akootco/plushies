@@ -17,7 +17,7 @@ import net.kyori.adventure.text.Component
 import org.bukkit.Material
 import org.bukkit.Tag
 import org.bukkit.block.BlockFace
-import org.bukkit.block.data.Directional
+import org.bukkit.block.data.type.Light
 import org.bukkit.entity.Entity
 import org.bukkit.entity.ItemDisplay
 import org.bukkit.entity.Player
@@ -48,6 +48,7 @@ open class ConfigFurniture(val id: String) : Interactable {
 
     private val isLight = config.getKeys(path).contains("light")
     private val lightPosition = config.getInt("$path.light.placement") ?: 0
+    private val lightLevel = config.getInt("$path.light.level") ?: 15
 
     override fun translation() = Vector3f(0f,0.5f,0f)
     override fun width() = width
@@ -114,11 +115,11 @@ open class ConfigFurniture(val id: String) : Interactable {
             isLight -> {
                 val block = entity.location.block.getRelative(BlockFace.UP, lightPosition)
                 when (block.type) {
-                    Material.END_ROD -> block.type = Material.CANDLE
+                    Material.LIGHT -> block.type = Material.AIR
                     else -> {
-                        block.type = Material.END_ROD
-                        (block.blockData as Directional).apply {
-                            facing = BlockFace.DOWN
+                        block.type = Material.LIGHT
+                        (block.blockData as Light).apply {
+                            level = lightLevel
                             block.blockData = this
                         }
                     }
