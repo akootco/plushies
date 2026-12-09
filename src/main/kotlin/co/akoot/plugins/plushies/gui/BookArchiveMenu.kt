@@ -7,6 +7,7 @@ import co.akoot.plugins.plushies.util.BookArchiver.loadBook
 import co.akoot.plugins.plushies.util.Util.pl
 import org.bukkit.Material
 import org.bukkit.entity.Player
+import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.BookMeta
 import java.io.File
@@ -27,9 +28,14 @@ class BookArchiveMenu() : ChestMenu() {
             }
         }
 
-    override fun clickItem(player: Player, item: ItemStack) {
+    override fun clickItem(player: Player, item: ItemStack, event: InventoryClickEvent) {
         if (item.type != Material.WRITTEN_BOOK) return
 
-        player.openBook(item.itemMeta as BookMeta)
+        when {
+            event.isRightClick && player.hasPermission("plushies.command.savebook.give") -> {
+                player.give(item)
+            }
+            else -> player.openBook(item.itemMeta as BookMeta)
+        }
     }
 }
