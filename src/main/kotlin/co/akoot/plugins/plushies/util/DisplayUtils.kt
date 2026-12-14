@@ -23,6 +23,7 @@ fun Entity.createHitbox(interactable: Interactable): Interaction {
     return world.spawn(location, Interaction::class.java) {
         it.interactionWidth = interactable.width()
         it.interactionHeight = interactable.height()
+        it.isResponsive = true
         it.setPDC(interactable.key, true)
     }.also { addPassenger(it) }
 }

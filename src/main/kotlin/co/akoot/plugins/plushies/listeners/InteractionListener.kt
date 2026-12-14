@@ -1,8 +1,8 @@
 package co.akoot.plugins.plushies.listeners
 
+import co.akoot.plugins.plushies.api.Collision
 import co.akoot.plugins.plushies.api.Interactables
-import co.akoot.plugins.plushies.api.Interactables.hasInteractable
-import co.akoot.plugins.plushies.api.Interactables.isInteractable
+import co.akoot.plugins.plushies.api.Interactables.getInteractable
 import co.akoot.plugins.plushies.api.Placement
 import org.bukkit.entity.LivingEntity
 import org.bukkit.event.Event
@@ -22,12 +22,12 @@ import org.bukkit.util.BoundingBox
 class InteractionListener : Listener {
 
     @EventHandler
-    fun EntityMountEvent.onKidnap() { isCancelled = entity.isInteractable() && mount is LivingEntity }
+    fun EntityMountEvent.onKidnap() { isCancelled = entity.getInteractable() != null && mount is LivingEntity }
 
     @EventHandler
     fun PlayerQuitEvent.onLeave() {
         player.vehicle?.let {
-            if (it.isInteractable()) player.leaveVehicle()
+            if (it.getInteractable() != null) player.leaveVehicle()
         }
     }
 
@@ -38,7 +38,7 @@ class InteractionListener : Listener {
 
         val entity = clickedBlock?.let { block ->
             block.world.getNearbyEntities(BoundingBox.of(block))
-                .firstOrNull { Interactables.find(it) != null }
+                .firstOrNull { Interactables.find(it)?.collision != Collision.NONE }
         }
 
         val entityInteractable = entity?.let(Interactables::find)
@@ -67,7 +67,7 @@ class InteractionListener : Listener {
                     itemInteractable.place(this)
                 }
             }
-        } else entityInteractable?.remove(entity, player)
+        } else entityInteractable?.remove(entity, player, entityInteractable.collision != Collision.NONE)
     }
 
     @EventHandler
@@ -82,13 +82,13 @@ class InteractionListener : Listener {
     @EventHandler
     fun BlockPlaceEvent.blockPlace() {
         if (isCancelled)return
-        isCancelled = blockPlaced.hasInteractable()
+        isCancelled = blockPlaced.getInteractable()?.collision?.let { it != Collision.NONE } == true
     }
 
     @EventHandler
     fun BlockBreakEvent.blockBreak() {
         if (isCancelled)return
-        isCancelled = block.hasInteractable()
+        isCancelled = block.getInteractable()?.collision?.let { it != Collision.NONE } == true
     }
 
     @EventHandler

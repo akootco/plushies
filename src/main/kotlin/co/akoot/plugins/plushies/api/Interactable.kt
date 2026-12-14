@@ -128,17 +128,17 @@ object Interactables {
     fun find(entity: Entity): Interactable? =
         values.values.firstOrNull { entity.hasPDC(it.key) }
 
-    fun Entity.isInteractable(): Boolean =
-        find(this) != null
+    fun Entity.getInteractable(): Interactable? = find(this)
 
-    fun Block.getInteractable(): Entity? =
-        world.getNearbyEntities(BoundingBox.of(this)).firstOrNull { find(it) != null }
+    fun Block.getInteractable(): Interactable? =
+        world.getNearbyEntities(BoundingBox.of(this))
+            .firstNotNullOfOrNull { it.getInteractable() }
 
     fun Block.getInteractable(key: NamespacedKey): Entity? =
-        world.getNearbyEntities(BoundingBox.of(this)).firstOrNull { it.hasPDC(key) }
+        world.getNearbyEntities(BoundingBox.of(this))
+            .firstOrNull { it.hasPDC(key) }
 
-    fun Block.hasInteractable(): Boolean =
-        getInteractable() != null
+    fun Block.hasInteractable(): Boolean = getInteractable() != null
 
     fun items(): Collection<ItemStack> = items.values
 }
@@ -212,19 +212,20 @@ interface Interactable {
         if (event.hand != EquipmentSlot.HAND) return null
         if (event.blockFace !in placeable.faces) return null
 
-        val support = event.clickedBlock?.getRelative(event.blockFace) ?: return null
+        val block = event.clickedBlock?.getRelative(event.blockFace) ?: return null
         val item = event.item ?: return null
 
-        if (support.getRelative(event.blockFace).hasInteractable() || !Tag.REPLACEABLE.isTagged(support.type)) return null
+        if (block.hasInteractable()) return null
+        if (!Tag.REPLACEABLE.isTagged(block.type) && collision != Collision.NONE) return null
 
         event.setUseInteractedBlock(Event.Result.DENY)
         event.setUseItemInHand(Event.Result.DENY)
 
-        val y = if (useInteractionPoint) { event.interactionPoint?.y?.minus(support.y) ?: y() } else { y() }
+        val y = if (useInteractionPoint) { event.interactionPoint?.y?.minus(block.y) ?: y() } else { y() }
         val rotation = (event.player.yaw / rotation()).roundToInt() * rotation() + 180f
 
         val display = spawnItemDisplay(
-            support.location.add(0.5, y, 0.5),
+            block.location.add(0.5, y, 0.5),
             item
         ) {
             setRotation(rotation, 0f)

@@ -32,7 +32,10 @@ object Mailbox : Interactable {
  
     override val placeSound = Sound("block.wood.place")
     override val breakSound = Sound("block.wood.break")
+    override val cancelPlacement = true
+    override val removable = true
     override val placeable = Placement.FLOOR
+    override val collision = Collision.POLE
 
     override fun variants(): List<String> {
         return Tag.PLANKS.values.map { it.name.removeSuffix("_PLANKS").lowercase() } +

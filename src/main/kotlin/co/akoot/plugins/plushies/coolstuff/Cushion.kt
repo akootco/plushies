@@ -16,6 +16,7 @@ import org.bukkit.block.BlockFace
 import org.bukkit.entity.Entity
 import org.bukkit.entity.ItemDisplay
 import org.bukkit.entity.Player
+import org.bukkit.event.Event
 import org.bukkit.event.player.PlayerInteractEvent
 import org.joml.Vector3f
 
@@ -71,7 +72,16 @@ object Cushion : Interactable {
     }
 
     override fun place(event: PlayerInteractEvent): Boolean {
-        if (event.blockFace != BlockFace.UP) return false
+        if (event.blockFace != BlockFace.UP) {
+            event.setUseItemInHand(Event.Result.DENY)
+            event.player.updateInventory()
+            return false
+        }
+
         return super.place(event)
+    }
+
+    override fun remove(entity: Entity, damager: Entity?): Boolean {
+        return super.remove(entity, damager, false)
     }
 }

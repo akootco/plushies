@@ -103,7 +103,6 @@ open class ConfigFurniture(val id: String) : Interactable {
     override fun interact(entity: Entity, player: Player) {
         when {
             isContainer && (!isSeat || player.isSneaking) -> {
-                player.swingMainHand()
                 player.openMenu(storageOf(entity))
             }
 
