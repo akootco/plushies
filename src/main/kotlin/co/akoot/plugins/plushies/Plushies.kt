@@ -3,7 +3,7 @@ package co.akoot.plugins.plushies
 import co.akoot.plugins.bluefox.BlueFox.Companion.geyser
 import co.akoot.plugins.bluefox.api.FoxConfig
 import co.akoot.plugins.bluefox.api.FoxPlugin
-import co.akoot.plugins.plushies.api.Interactables
+import co.akoot.plugins.plushies.api.interactable.Interactables
 import co.akoot.plugins.plushies.commands.*
 import co.akoot.plugins.plushies.coolstuff.ATM
 import co.akoot.plugins.plushies.coolstuff.ArmoredElytra

@@ -6,7 +6,12 @@ import co.akoot.plugins.bluefox.extensions.setMeta
 import co.akoot.plugins.bluefox.util.parse
 import co.akoot.plugins.bluefox.util.text
 import co.akoot.plugins.plushies.Plushies.Companion.key
-import co.akoot.plugins.plushies.api.*
+import co.akoot.plugins.plushies.api.Storage
+import co.akoot.plugins.plushies.api.interactable.Collision
+import co.akoot.plugins.plushies.api.interactable.Interactable
+import co.akoot.plugins.plushies.api.interactable.Placement
+import co.akoot.plugins.plushies.api.interactable.Sound
+import co.akoot.plugins.plushies.api.openMenu
 import co.akoot.plugins.plushies.util.spawnTextDisplay
 import io.papermc.paper.dialog.Dialog
 import net.kyori.adventure.text.Component

@@ -7,9 +7,8 @@ import co.akoot.plugins.bluefox.extensions.withLore
 import co.akoot.plugins.bluefox.util.*
 import co.akoot.plugins.bluefox.util.Text.Companion.plus
 import co.akoot.plugins.plushies.Plushies.Companion.key
-import co.akoot.plugins.plushies.api.Interactable
-import co.akoot.plugins.plushies.api.Placement
-import co.akoot.plugins.plushies.util.builders.ItemBuilder
+import co.akoot.plugins.plushies.api.interactable.Placement
+import co.akoot.plugins.plushies.api.interactable.Interactable
 import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.datacomponent.item.LodestoneTracker
 import io.papermc.paper.dialog.Dialog

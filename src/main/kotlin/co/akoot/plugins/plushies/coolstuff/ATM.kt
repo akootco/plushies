@@ -11,12 +11,10 @@ import co.akoot.plugins.bluefox.util.error
 import co.akoot.plugins.bluefox.util.text
 import co.akoot.plugins.bluefox.util.zip
 import co.akoot.plugins.plushies.Plushies.Companion.key
-import co.akoot.plugins.plushies.api.Interactable
-import co.akoot.plugins.plushies.api.Placement
-import co.akoot.plugins.plushies.api.Sound
+import co.akoot.plugins.plushies.api.interactable.Interactable
+import co.akoot.plugins.plushies.api.interactable.Placement
+import co.akoot.plugins.plushies.api.interactable.Sound
 import co.akoot.plugins.plushies.util.Util.isDefault
-import co.akoot.plugins.plushies.util.builders.ItemBuilder
-import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.dialog.Dialog
 import org.bukkit.Material
 import org.bukkit.block.BlockFace

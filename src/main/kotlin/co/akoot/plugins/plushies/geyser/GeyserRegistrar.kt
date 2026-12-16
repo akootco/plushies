@@ -1,6 +1,6 @@
 package co.akoot.plugins.plushies.geyser
 
-import co.akoot.plugins.plushies.api.Interactables
+import co.akoot.plugins.plushies.api.interactable.Interactables
 import co.akoot.plugins.plushies.geyser.GeyserUtil.register
 import co.akoot.plugins.plushies.items.PlushieItems.plushies
 import co.akoot.plugins.plushies.util.Items.customItems

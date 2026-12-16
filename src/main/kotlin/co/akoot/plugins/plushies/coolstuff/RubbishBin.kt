@@ -2,14 +2,11 @@ package co.akoot.plugins.plushies.coolstuff
 
 import co.akoot.plugins.bluefox.extensions.getMeta
 import co.akoot.plugins.bluefox.extensions.setMeta
-import co.akoot.plugins.bluefox.util.text
 import co.akoot.plugins.plushies.Plushies.Companion.key
-import co.akoot.plugins.plushies.api.Interactable
-import co.akoot.plugins.plushies.api.Sound
 import co.akoot.plugins.plushies.api.Storage
+import co.akoot.plugins.plushies.api.interactable.Interactable
+import co.akoot.plugins.plushies.api.interactable.Sound
 import co.akoot.plugins.plushies.api.openMenu
-import co.akoot.plugins.plushies.util.builders.ItemBuilder
-import io.papermc.paper.datacomponent.DataComponentTypes
 import net.kyori.adventure.text.Component
 import org.bukkit.Material
 import org.bukkit.block.BlockFace

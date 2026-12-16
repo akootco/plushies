@@ -1,9 +1,9 @@
 package co.akoot.plugins.plushies.listeners
 
-import co.akoot.plugins.plushies.api.Collision
-import co.akoot.plugins.plushies.api.Interactables
-import co.akoot.plugins.plushies.api.Interactables.getInteractable
-import co.akoot.plugins.plushies.api.Placement
+import co.akoot.plugins.plushies.api.interactable.Collision
+import co.akoot.plugins.plushies.api.interactable.Interactables
+import co.akoot.plugins.plushies.api.interactable.Interactables.getInteractable
+import co.akoot.plugins.plushies.api.interactable.Placement
 import org.bukkit.entity.LivingEntity
 import org.bukkit.event.Event
 import org.bukkit.event.EventHandler

@@ -5,7 +5,7 @@ import co.akoot.plugins.bluefox.api.FoxPlugin
 import co.akoot.plugins.bluefox.api.Kolor
 import co.akoot.plugins.bluefox.extensions.isSurventure
 import co.akoot.plugins.bluefox.util.Text
-import co.akoot.plugins.plushies.api.InteractableItemMenu
+import co.akoot.plugins.plushies.api.interactable.InteractableItemMenu
 import co.akoot.plugins.plushies.coolstuff.ConfigFurniture
 import co.akoot.plugins.plushies.gui.CustomItemMenu
 import co.akoot.plugins.plushies.util.DataPack.createDiscItems

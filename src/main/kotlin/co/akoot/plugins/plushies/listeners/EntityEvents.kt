@@ -188,4 +188,10 @@ class EntityEvents(private val plugin: FoxPlugin) : Listener {
         isCancelled = true
         entity.world.spawnEntity(location, EntityType.HUSK)
     }
+
+    @EventHandler
+    fun EntityTeleportEvent.shulkerFix() {
+        if (entity !is Shulker) return
+        isCancelled = to?.block?.type?.name?.contains("RAIL") == true
+    }
 }

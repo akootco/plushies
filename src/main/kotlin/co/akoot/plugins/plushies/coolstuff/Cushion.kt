@@ -3,8 +3,8 @@ package co.akoot.plugins.plushies.coolstuff
 import co.akoot.plugins.bluefox.extensions.isSurventure
 import co.akoot.plugins.bluefox.util.text
 import co.akoot.plugins.plushies.Plushies.Companion.key
-import co.akoot.plugins.plushies.api.Interactable
-import co.akoot.plugins.plushies.api.Sound
+import co.akoot.plugins.plushies.api.interactable.Interactable
+import co.akoot.plugins.plushies.api.interactable.Sound
 import co.akoot.plugins.plushies.util.Items.applyDye
 import co.akoot.plugins.plushies.util.Recipes.getInput
 import co.akoot.plugins.plushies.util.builders.CraftRecipe

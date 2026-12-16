@@ -2,7 +2,7 @@ package co.akoot.plugins.plushies.util
 
 import co.akoot.plugins.bluefox.extensions.setPDC
 import co.akoot.plugins.bluefox.util.text
-import co.akoot.plugins.plushies.api.Interactable
+import co.akoot.plugins.plushies.api.interactable.Interactable
 import co.akoot.plugins.plushies.util.builders.ItemBuilder
 import me.arcaniax.hdb.api.HeadDatabaseAPI
 import net.kyori.adventure.text.Component

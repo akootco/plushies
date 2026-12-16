@@ -8,8 +8,13 @@ import co.akoot.plugins.bluefox.util.runLater
 import co.akoot.plugins.plushies.Plushies
 import co.akoot.plugins.plushies.Plushies.Companion.key
 import co.akoot.plugins.plushies.api.*
-import co.akoot.plugins.plushies.api.Interactables.find
-import co.akoot.plugins.plushies.api.Interactables.getInteractable
+import co.akoot.plugins.plushies.api.interactable.Collision
+import co.akoot.plugins.plushies.api.interactable.Interactables.find
+import co.akoot.plugins.plushies.api.interactable.Interactables.getInteractable
+import co.akoot.plugins.plushies.api.interactable.Interactable
+import co.akoot.plugins.plushies.api.interactable.Interactables
+import co.akoot.plugins.plushies.api.interactable.Placement
+import co.akoot.plugins.plushies.api.interactable.Sound
 import co.akoot.plugins.plushies.util.ItemCreator.createItem
 import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.datacomponent.item.CustomModelData
@@ -75,13 +80,13 @@ open class ConfigFurniture(val id: String) : Interactable {
         if ("wood" in variants) {
             types += Tag.PLANKS.values.map {
                 it.name.removeSuffix("_PLANKS").lowercase()
-            }
+            }.sorted()
         }
 
         if ("stone" in variants) {
             types += Tag.BASE_STONE_OVERWORLD.values.map {
                 it.name.lowercase()
-            }
+            }.sorted()
         }
 
         return types

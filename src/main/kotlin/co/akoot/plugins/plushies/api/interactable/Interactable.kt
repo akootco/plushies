@@ -1,28 +1,20 @@
-package co.akoot.plugins.plushies.api
+package co.akoot.plugins.plushies.api.interactable
 
 import co.akoot.plugins.bluefox.extensions.getPDC
-import co.akoot.plugins.bluefox.extensions.hasPDC
 import co.akoot.plugins.bluefox.extensions.isSurventure
 import co.akoot.plugins.bluefox.extensions.setPDC
 import co.akoot.plugins.bluefox.util.runLater
 import co.akoot.plugins.bluefox.util.text
 import co.akoot.plugins.plushies.Plushies.Companion.key
-import co.akoot.plugins.plushies.api.Interactables.hasInteractable
+import co.akoot.plugins.plushies.api.interactable.Interactables.hasInteractable
 import co.akoot.plugins.plushies.util.builders.ItemBuilder
 import co.akoot.plugins.plushies.util.createHitbox
 import co.akoot.plugins.plushies.util.spawnItemDisplay
 import io.papermc.paper.datacomponent.DataComponentTypes
-import io.papermc.paper.datacomponent.item.ResolvableProfile
-import net.kyori.adventure.key.Key
-import net.kyori.adventure.text.Component
-import org.bukkit.Bukkit
-import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.Tag
-import org.bukkit.block.Block
 import org.bukkit.block.BlockFace
-import org.bukkit.block.Skull
 import org.bukkit.entity.Entity
 import org.bukkit.entity.ItemDisplay
 import org.bukkit.entity.Player
@@ -30,7 +22,6 @@ import org.bukkit.event.Event
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
-import org.bukkit.util.BoundingBox
 import org.bukkit.util.Transformation
 import org.joml.AxisAngle4f
 import org.joml.Vector3f
@@ -45,103 +36,6 @@ data class Sound(
     val pitch: Float = 1f,
     val volume: Float = 1f,
 )
-
-enum class Placement(val faces: Set<BlockFace>) {
-    NONE(emptySet()),
-
-    FLOOR(setOf(BlockFace.UP)),
-    CEILING(setOf(BlockFace.DOWN)),
-
-    WALLS(setOf(
-        BlockFace.NORTH,
-        BlockFace.SOUTH,
-        BlockFace.EAST,
-        BlockFace.WEST
-    )),
-
-    ALL(FLOOR.faces + CEILING.faces + WALLS.faces)
-}
-
-enum class Collision {
-    NONE, HALF, FULL, POLE;
-
-    fun place(location: Location) {
-        when (this) {
-            NONE -> {}
-            HALF -> location.halfBlock()
-            FULL -> location.block.type = Material.BARRIER
-            POLE -> location.block.type = Material.IRON_CHAIN
-        }
-    }
-}
-
-private fun Location.halfBlock() {
-    val state = Bukkit.createBlockData(Material.PLAYER_HEAD)
-        .createBlockState()
-        .copy(this) as Skull
-
-    state.profile = ResolvableProfile.resolvableProfile()
-        .skinPatch(
-            ResolvableProfile.SkinPatch.skinPatch()
-                .body(Key.key("block/beetroots_stage0"))
-                .build()
-        )
-        .build()
-
-    state.update(true, false)
-}
-
-class InteractableItemMenu() : ChestMenu() {
-    override val title = Component.text("Interactables")
-    override val items = Interactables.items().toList()
-}
-
-object Interactables {
-    private val values = mutableMapOf<NamespacedKey, Interactable>()
-    val items = mutableMapOf<NamespacedKey, ItemStack>()
-
-    fun register(interactable: Interactable) {
-        values[interactable.key] = interactable
-        val item = interactable.item() ?: return
-        val variants = interactable.variants()
-
-        if (variants.isEmpty()) {
-            items[interactable.key] = item
-            return
-        }
-
-        for (variant in variants) {
-            val variantKey = key("${variant}_${interactable.key.key}")
-
-            items[variantKey] = item.clone().apply {
-                setData(
-                    DataComponentTypes.ITEM_MODEL,
-                    variantKey
-                )
-            }
-        }
-    }
-
-    fun find(item: ItemStack): Interactable? =
-        values.values.firstOrNull { item.hasPDC(it.key) }
-
-    fun find(entity: Entity): Interactable? =
-        values.values.firstOrNull { entity.hasPDC(it.key) }
-
-    fun Entity.getInteractable(): Interactable? = find(this)
-
-    fun Block.getInteractable(): Interactable? =
-        world.getNearbyEntities(BoundingBox.of(this))
-            .firstNotNullOfOrNull { it.getInteractable() }
-
-    fun Block.getInteractable(key: NamespacedKey): Entity? =
-        world.getNearbyEntities(BoundingBox.of(this))
-            .firstOrNull { it.hasPDC(key) }
-
-    fun Block.hasInteractable(): Boolean = getInteractable() != null
-
-    fun items(): Collection<ItemStack> = items.values
-}
 
 interface Interactable {
 
@@ -177,7 +71,7 @@ interface Interactable {
         get() = Collision.NONE
 
     val cancelPlacement: Boolean
-        get() = false
+        get() = true
 
     val placeSound: Sound?
         get() = null
@@ -199,7 +93,7 @@ interface Interactable {
     fun y(): Double = 0.0
 
     val removable: Boolean
-        get() = false
+        get() = true
 
     val pushable: Boolean
         get() = false
