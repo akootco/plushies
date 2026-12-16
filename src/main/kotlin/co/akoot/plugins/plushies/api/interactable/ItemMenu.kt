@@ -11,7 +11,8 @@ import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
 import kotlin.collections.orEmpty
 
-class InteractableItemMenu() : ChestMenu() {
+class InteractableItemMenu() :
+    ChestMenu(((Interactables.items().size + 8) / 9 + 1).coerceIn(2, 6) * 9) {
     override val title = Component.text("Interactables")
     override val items = Interactables.items().toList()
 
@@ -26,16 +27,18 @@ class InteractableItemMenu() : ChestMenu() {
     }
 }
 
-class InteractableVariantMenu(key: NamespacedKey) : ChestMenu() {
-    override val title = Component.text("Variants")
+class InteractableVariantMenu(key: NamespacedKey) :
+    ChestMenu((Interactables.variants[key].orEmpty().size / 9 + 2).coerceIn(2, 6) * 9) {
+
+    override val title = Component.text("${key.value().replace("_"," ")} variants")
     override val items = Interactables.variants[key].orEmpty()
 
     private val home = ItemBuilder.builder(ItemStack(Material.RED_BED))
-        .itemName("Home".text).build()
+        .itemName("Go Back".text).build()
 
     override fun getInventory(): Inventory {
         val inventory = super.getInventory()
-        inventory.setItem(49, home)
+        inventory.setItem(size - 5, home)
         return inventory
     }
 
